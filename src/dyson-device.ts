@@ -45,6 +45,7 @@ export async function createDysonDevice(
     await mqtt.waitUntilInitialised(MQTT_CACHE_FALLBACK_DELAY);
 
     // Create the Dyson device itself
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
     return new deviceClass(log, config, persist, device, mqtt as never, device.api);
 }
 

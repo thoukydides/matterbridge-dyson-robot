@@ -161,10 +161,10 @@ export class Endpoint360 extends EndpointBase {
         // Trigger BatFaultChange event if activeBatFaults has changed
         const prevActiveBatFaults = (this.changed.prevValues.get('activeBatFaults') ?? []) as PowerSource.BatFault[];
         if (this.changed.isChanged('activeBatFaults', activeBatFaults)) {
-            const payload: PowerSource.BatFaultChangeEvent = {
+            const payload = new PowerSource.BatFaultChangeEvent({
                 current:    activeBatFaults,
                 previous:   prevActiveBatFaults
-            };
+            });
             this.log.info(`${AN}Battery Fault Change event${RI}`);
             await this.triggerEvent(batteryPowerSourceBehavior, 'batFaultChange', payload, this.log);
         }
@@ -172,10 +172,10 @@ export class Endpoint360 extends EndpointBase {
         // Trigger BatChargeFaultChange event if activeBatChargeFaults has changed
         const prevActiveBatChargeFaults = (this.changed.prevValues.get('activeBatChargeFaults') ?? []) as PowerSource.BatChargeFault[];
         if (this.changed.isChanged('activeBatChargeFaults', activeBatChargeFaults)) {
-            const payload: PowerSource.BatChargeFaultChangeEvent = {
+            const payload = new PowerSource.BatChargeFaultChangeEvent({
                 current:    activeBatChargeFaults,
                 previous:   prevActiveBatChargeFaults
-            };
+            });
             this.log.info(`${AN}Battery Charge Fault Change event${RI}`);
             await this.triggerEvent(batteryPowerSourceBehavior, 'batChargeFaultChange', payload, this.log);
         }
@@ -224,10 +224,10 @@ export class Endpoint360 extends EndpointBase {
             } else if (this.startActive) {
                 const totalOperationalTime = Math.round((Date.now() - this.startActive) / MS);
                 this.log.info(`${AN}RVC Operation Completion event${RI} in ${AV}${formatSeconds(totalOperationalTime)}${RI}`);
-                const payload: OperationalState.OperationCompletionEvent = {
+                const payload = new OperationalState.OperationCompletionEvent({
                     completionErrorCode:    errorStateId,
                     totalOperationalTime
-                };
+                });
                 await this.triggerEvent(rvcOperationalStateBehavior, 'operationCompletion', payload, this.log);
             }
         }
@@ -241,9 +241,9 @@ export class Endpoint360 extends EndpointBase {
                 if (errorStateLabel)   logMessage += ` [${AV}${errorStateLabel}${RI}]`;
                 if (errorStateDetails) logMessage += `: ${AV}${errorStateDetails}${RI}`;
                 this.log.info(logMessage);
-                const payload: RvcOperationalState.OperationalErrorEvent = {
+                const payload = new RvcOperationalState.OperationalErrorEvent({
                     errorState: operationalError
-                };
+                });
                 await this.triggerEvent(rvcOperationalStateBehavior, 'operationalError', payload, this.log);
             } else {
                 this.log.info(`${AN}RVC Operational Error${RI}: ${AV}Error cleared${RI}`);

@@ -201,7 +201,7 @@ export function DysonDevice360ZonesMixin<
                         // Add this zone to both the selected areas and progress
                         selectedAreas.push(areaId);
                         const status = mapProgress(cleanStatus, runMode === RvcRunMode360.Cleaning);
-                        progress.push({ areaId, status });
+                        progress.push(new ServiceArea.Progress({ areaId, status }));
 
                         // Current location is zone being cleaned unless known
                         if (cleanStatus === Dyson360ZoneCleanStatus.InProgress) currentArea ??= areaId;
@@ -362,10 +362,10 @@ export function DysonDevice360ZonesMixin<
             for (const map of maps) {
                 // Create a Matter map entry
                 const mapId = this.makeMapId(map.id);
-                const supportedMap: ServiceArea.Map = {
+                const supportedMap = new ServiceArea.Map({
                     mapId,
                     name:   map.name?.substring(0, 64) ?? ''
-                };
+                });
                 this.supportedMaps.push(supportedMap);
                 this.mapFromMatter.set(mapId, map);
 
@@ -374,18 +374,18 @@ export function DysonDevice360ZonesMixin<
                 for (const zone of map.zones) {
                     const areaId = zoneToArea.get(zone.id);
                     assertIsDefined(areaId);
-                    const supportedArea: ServiceArea.Area = {
+                    const supportedArea = new ServiceArea.Area({
                         mapId,
                         areaId,
-                        areaInfo: {
+                        areaInfo: new ServiceArea.AreaInfo({
                             locationInfo: {
                                 locationName:   zone.name.substring(0, 128),
                                 floorNumber:    null,
                                 areaType:       this.getZoneCommonAreaTag(zone)
                             },
                             landmarkInfo: null
-                        }
-                    };
+                        })
+                    });
                     this.supportedAreas.push(supportedArea);
                     this.zoneFromMatter.set(areaId, [map, zone]);
                 }

@@ -88,7 +88,7 @@ export function DysonDeviceAirHeatMixin<TBase extends AbstractConstructor<DysonD
                 occupiedHeatingSetpoint:    hmax * 100,                 // centi-°C
                 piHeatingDemand:            heat ? 100 : 0,             // %
                 systemMode: Thermostat.SystemMode[heatingMode ? 'Heat' : 'Off'],
-                thermostatRunningState:     { heat, fan }
+                thermostatRunningState:     new Thermostat.RelayState({ heat, fan })
             });
         }
     };

@@ -16,28 +16,13 @@ import {
 } from 'matterbridge';
 
 // Device-specific endpoint configuration
-interface FanRock {
-    rockLeftRight?:         boolean;
-    rockUpDown?:            boolean;
-    rockRound?:             boolean;
-}
-interface FanWind {
-    sleepWind?:             boolean; // = Night mode
-    naturalWind?:           boolean; // = Breeze
-}
 export interface FanControlOptions {
-    rockSupport?:           FanRock;
-    windSupport?:           FanWind;
+    rockSupport?:           FanControl.Rock;
+    windSupport?:           FanControl.Wind;
     directionSupport:       boolean;
 }
 export interface FilterMonitoringOptions {
     filterPartNumbers?:     string[];
-}
-
-// An entry in the ReplacementProductList attribute array
-interface FilterReplacementProduct {
-    productIdentifierType:  number;
-    productIdentifierValue: string;
 }
 
 // Create the On/Off cluster
@@ -84,8 +69,8 @@ export function createFanControlClusterServer(
         percentCurrent:             0,
         speedSetting:               0,
         speedCurrent:               0,
-        rockSetting:                rockSupport && {},
-        windSetting:                windSupport && {},
+        rockSetting:                rockSupport && new FanControl.Rock(),
+        windSetting:                windSupport && new FanControl.Wind(),
         airflowDirection:           directionSupport ? FanControl.AirflowDirection.Forward : undefined
     });
 }
@@ -141,23 +126,25 @@ export function createActivatedCarbonFilterMonitoringClusterServer(
 // Prepare features and replacement products for a Filter Monitoring cluster
 function makeFeaturesAndReplacements(options: FilterMonitoringOptions): {
     features:                   ResourceMonitoring.Feature[];
-    replacementProductList?:    FilterReplacementProduct[];
+    replacementProductList?:    ResourceMonitoring.ReplacementProduct[];
 } {
     // Default features that are always supported
     const features = [
         ResourceMonitoring.Feature.Condition,
         ResourceMonitoring.Feature.Warning
     ];
-    let replacementProductList: FilterReplacementProduct[] | undefined;
+    let replacementProductList: ResourceMonitoring.ReplacementProduct[] | undefined;
 
     // Add a ReplacementProductList if filter part numbers were provided
     const { filterPartNumbers } = options;
     if (filterPartNumbers?.length) {
         features.push(ResourceMonitoring.Feature.ReplacementProductList);
-        replacementProductList = filterPartNumbers.map(identifier => ({
-            productIdentifierType:  ResourceMonitoring.ProductIdentifierType.Oem,
-            productIdentifierValue: identifier.substring(0, 20)
-        }));
+        replacementProductList = filterPartNumbers.map(identifier =>
+            new ResourceMonitoring.ReplacementProduct({
+                productIdentifierType:  ResourceMonitoring.ProductIdentifierType.Oem,
+                productIdentifierValue: identifier.substring(0, 20)
+            })
+        );
     }
     return { features, replacementProductList };
 }

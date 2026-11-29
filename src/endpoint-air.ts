@@ -101,15 +101,6 @@ export interface HandlersAirFan extends HandlerAirMap<typeof fanControlBehavior>
 export type HandlersAirThermostat = HandlerAirMap<typeof thermostatBehavior>;
 
 // Updates to the On/Off and Fan Control cluster attributes
-export interface AirFanRockSetting {
-    rockLeftRight?:             boolean;
-    rockUpDown?:                boolean;
-    rockRound?:                 boolean;
-}
-export interface AirWindSetting {
-    sleepWind?:                 boolean;
-    naturalWind?:               boolean;
-}
 export interface UpdateAirFan {
     // Fan Control read-only attribute:
     onOff:                      boolean;
@@ -117,9 +108,9 @@ export interface UpdateAirFan {
     airflowDirection?:          FanControl.AirflowDirection;
     fanMode:                    FanControl.FanMode;
     percentSetting:             number | null;
-    rockSetting?:               AirFanRockSetting;
+    rockSetting?:               FanControl.Rock;
     speedSetting:               number | null; // null = Auto, 0 = Off, or 1 ~ 10
-    windSetting?:               AirWindSetting;
+    windSetting?:               FanControl.Wind;
     // Thermostat read-only attributes
     percentCurrent:             number;
     speedCurrent:               number; // 0 = Off, or 1 ~ 10
@@ -142,7 +133,7 @@ export interface UpdateAirThermostat {
     // Read-only attributes
     localTemperature:           number | null; // centi-°C
     piHeatingDemand:            number; // 0% or 100%
-    thermostatRunningState:     UpdateAirThermostatRunningState;
+    thermostatRunningState:     Thermostat.RelayState;
 }
 
 // Updates to the HEPA and Activated Carbon Filter Monitoring cluster attributes
@@ -476,14 +467,16 @@ export class EndpointsAir {
         if (!endpoint) return;
 
         // Matterbridge detects missing bitmap values as changes, so set defaults
-        if (fan.rockSetting) fan.rockSetting = {
+        if (fan.rockSetting) fan.rockSetting = new FanControl.Rock({
             rockLeftRight: false, rockUpDown: false, rockRound: false,
+            // eslint-disable-next-line @typescript-eslint/no-misused-spread
             ...fan.rockSetting
-        };
-        if (fan.windSetting) fan.windSetting = {
+        });
+        if (fan.windSetting) fan.windSetting = new FanControl.Wind({
             sleepWind: false, naturalWind: false,
+            // eslint-disable-next-line @typescript-eslint/no-misused-spread
             ...fan.windSetting
-        };
+        });
 
         // Log the new values
         const { onOff, airflowDirection, fanMode, percentSetting, rockSetting,
@@ -521,10 +514,11 @@ export class EndpointsAir {
         if (!endpoint) return;
 
         // Matterbridge detects missing bitmap values as changes, so set defaults
-        thermostat.thermostatRunningState = {
+        thermostat.thermostatRunningState = new Thermostat.RelayState({
             cool: false, heatStage2: false, coolStage2: false, fanStage2: false, fanStage3: false,
+            // eslint-disable-next-line @typescript-eslint/no-misused-spread
             ...thermostat.thermostatRunningState
-        };
+        });
 
         // Log the new values
         const { occupiedHeatingSetpoint, systemMode, localTemperature,

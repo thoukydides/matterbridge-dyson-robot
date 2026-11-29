@@ -104,19 +104,19 @@ export const rvcRunModeBehavior =
 export function createRvcRunModeClusterServer({ behaviors }: Endpoint): void {
     behaviors.require(rvcRunModeBehavior, {
         // Constant attributes
-        supportedModes: [{
+        supportedModes: [new RvcRunMode.ModeOption({
             label:      'Idle',
             mode:       RvcRunMode360.Idle,
-            modeTags:   [{ value: RvcRunMode.ModeTag.Idle }]
-        }, {
+            modeTags:   [new RvcRunMode.ModeTagStruct({ value: RvcRunMode.ModeTag.Idle })]
+        }), new RvcRunMode.ModeOption({
             label:      'Cleaning',
             mode:       RvcRunMode360.Cleaning,
-            modeTags:   [{ value: RvcRunMode.ModeTag.Cleaning }]
-        }, {
+            modeTags:   [new RvcRunMode.ModeTagStruct({ value: RvcRunMode.ModeTag.Cleaning })]
+        }), new RvcRunMode.ModeOption({
             label:      'Mapping',
             mode:       RvcRunMode360.Mapping,
-            modeTags:   [{ value: RvcRunMode.ModeTag.Mapping }]
-        }],
+            modeTags:   [new RvcRunMode.ModeTagStruct({ value: RvcRunMode.ModeTag.Mapping })]
+        })],
         // Variable attributes (with dummy defaults)
         currentMode:    RvcRunMode360.Idle
     });
@@ -164,11 +164,11 @@ export function createRvcCleanModeClusterServer(
         // Add to the list of supported modes and the reverse mapping
         for (const { mode, option } of modeVariants) {
             const cleanMode = supportedModes.length;
-            supportedModes.push({
+            supportedModes.push(new RvcCleanMode.ModeOption({
                 label:      mode.label.substring(0, 64),
                 mode:       cleanMode,
-                modeTags:   mode.tags.map(tag => ({ value: RvcCleanMode.ModeTag[tag] }))
-            });
+                modeTags:   mode.tags.map(tag => new RvcCleanMode.ModeTagStruct({ value: RvcCleanMode.ModeTag[tag] }))
+            }));
             cleanModeMap.set(cleanMode, { ...option, label: mode.label });
         }
     }
@@ -201,21 +201,21 @@ export function createRvcOperationalStateClusterServer(
     { behaviors }:                                      Endpoint,
     { supportsEmptyingDustBin, supportsCleaningMop }:   RvcOperationalStateOptions
 ): void {
-    const operationalStateList: RvcOperationalState.OperationalStateStruct[] = [
-        { operationalStateId: RvcOperationalState.OperationalState.Stopped },
-        { operationalStateId: RvcOperationalState.OperationalState.Running },
-        { operationalStateId: RvcOperationalState.OperationalState.Paused },
-        { operationalStateId: RvcOperationalState.OperationalState.Error },
-        { operationalStateId: RvcOperationalState.OperationalState.SeekingCharger },
-        { operationalStateId: RvcOperationalState.OperationalState.Charging },
-        { operationalStateId: RvcOperationalState.OperationalState.Docked }
+    const operationalStateList= [
+        new RvcOperationalState.OperationalStateStruct({ operationalStateId: RvcOperationalState.OperationalState.Stopped }),
+        new RvcOperationalState.OperationalStateStruct({ operationalStateId: RvcOperationalState.OperationalState.Running }),
+        new RvcOperationalState.OperationalStateStruct({ operationalStateId: RvcOperationalState.OperationalState.Paused }),
+        new RvcOperationalState.OperationalStateStruct({ operationalStateId: RvcOperationalState.OperationalState.Error }),
+        new RvcOperationalState.OperationalStateStruct({ operationalStateId: RvcOperationalState.OperationalState.SeekingCharger }),
+        new RvcOperationalState.OperationalStateStruct({ operationalStateId: RvcOperationalState.OperationalState.Charging }),
+        new RvcOperationalState.OperationalStateStruct({ operationalStateId: RvcOperationalState.OperationalState.Docked })
     ];
-    if (supportsEmptyingDustBin) {
-        operationalStateList.push({ operationalStateId: RvcOperationalState.OperationalState.EmptyingDustBin });
-    }
-    if (supportsCleaningMop) {
-        operationalStateList.push({ operationalStateId: RvcOperationalState.OperationalState.CleaningMop });
-    }
+    if (supportsEmptyingDustBin) operationalStateList.push(
+        new RvcOperationalState.OperationalStateStruct({ operationalStateId: RvcOperationalState.OperationalState.EmptyingDustBin })
+    );
+    if (supportsCleaningMop) operationalStateList.push(
+        new RvcOperationalState.OperationalStateStruct({ operationalStateId: RvcOperationalState.OperationalState.CleaningMop })
+    );
     behaviors.require(rvcOperationalStateBehavior, {
         // Constant attributes
         operationalStateList,

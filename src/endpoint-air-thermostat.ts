@@ -21,25 +21,19 @@ export function createThermostatClusterServer({ behaviors }: Endpoint): void {
         absMinHeatSetpointLimit:             1.00 * 100,    // centi-°C
         absMaxHeatSetpointLimit:            37.00 * 100,    // centi-°C
         controlSequenceOfOperation:         Thermostat.ControlSequenceOfOperation.HeatingOnly,
-        hvacSystemTypeConfiguration: {
-            heatingStage:       0,
-            heatingIsHeatPump:  false,
-            heatingUsesFuel:    false
-        },
-        remoteSensing: {
+        remoteSensing: new Thermostat.RemoteSensing({
             localTemperature:   false
-        },
+        }),
         // Variable attributes
         localTemperature:                   null,
-        piHeatingDemand:                    0,              // %
         occupiedHeatingSetpoint:            21.00 * 100,    // centi-°C
         systemMode:                         Thermostat.SystemMode.Off,
-        thermostatRunningState: {
+        thermostatRunningState: new Thermostat.RelayState({
             heat:               false,
             fan:                false,
             fanStage2:          false,
             fanStage3:          false
-        },
+        }),
         // Unsupported attributes
         acCapacity:                         undefined,
         acCapacityFormat:                   undefined,
@@ -59,7 +53,6 @@ export function createThermostatClusterServer({ behaviors }: Endpoint): void {
         setpointChangeSourceTimestamp:      undefined,
         setpointHoldExpiryTimestamp:        undefined,
         temperatureSetpointHold:            undefined,
-        temperatureSetpointHoldDuration:    undefined,
-        thermostatProgrammingOperationMode: undefined
+        temperatureSetpointHoldDuration:    undefined
     });
 }

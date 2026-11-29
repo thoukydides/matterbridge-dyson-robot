@@ -31,7 +31,7 @@ export class RvcOperationalStateError extends Error {
 
     // Convert an arbitrary error (or nullish for success) to an ErrorStateStruct
     static toStruct(err?: unknown, defaultId = VENDOR_ERROR_360): RvcOperationalState.ErrorStateStruct {
-        return err instanceof RvcOperationalStateError ? {
+        return new RvcOperationalState.ErrorStateStruct(err instanceof RvcOperationalStateError ? {
             errorStateId:       toEnum<RvcOperationalState.ErrorState>(err.id),
             errorStateLabel:    err.label  ?.substring(0, 64) ?? undefined,
             errorStateDetails:  err.details?.substring(0, 64) ?? ''
@@ -43,12 +43,14 @@ export class RvcOperationalStateError extends Error {
             errorStateId:       RvcOperationalState.ErrorState.NoError,
             errorStateLabel:    undefined,
             errorStateDetails:  ''
-        };
+        });
     }
 
     // Convert an arbitrary error (or nullish for success) to an OperationalCommandResponse
     static toResponse(err?: unknown, defaultId?: number): RvcOperationalState.OperationalCommandResponse {
-        return { commandResponseState: RvcOperationalStateError.toStruct(err, defaultId) };
+        return new RvcOperationalState.OperationalCommandResponse({
+            commandResponseState: RvcOperationalStateError.toStruct(err, defaultId)
+        });
     }
 
     // Helper function to create a new error class with a specific status code
@@ -102,12 +104,12 @@ export class ChangeToModeError extends Error {
 
     // Convert an arbitrary error (or nullish for success) to a ChangeToModeResponse
     static toResponse(err?: unknown): ModeBase.ChangeToModeResponse {
-        return {
+        return new ModeBase.ChangeToModeResponse({
             status:     err instanceof ChangeToModeError ? err.status
                         : ModeBase.ModeChangeStatus[err ? 'GenericFailure' : 'Success'],
             statusText: err instanceof Error ? err.message.substring(0, 64)
                         : err ? 'Unable to change mode' : ''
-        };
+        });
     }
 
     // Helper function to create a new error class with a specific status code
@@ -143,12 +145,12 @@ export class SelectAreaError extends Error {
 
     // Convert an arbitrary error (or nullish for success) to a SelectAreasResponse
     static toResponse(err?: unknown): ServiceArea.SelectAreasResponse {
-        return {
+        return new ServiceArea.SelectAreasResponse({
             status:     err instanceof SelectAreaError ? err.status
                         : ServiceArea.SelectAreasStatus[err ? 'InvalidInMode' : 'Success'],
             statusText: err instanceof Error ? err.message.substring(0, 256)
                         : err ?'Unable to select areas' : ''
-        };
+        });
     }
 
     // Helper function to create a new error class with a specific status code

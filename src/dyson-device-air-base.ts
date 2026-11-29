@@ -24,8 +24,7 @@ import {
     EndpointOptionsAirSensors,
     UpdateAirFilterMonitoring,
     UpdateAirFilterMonitoringSingle,
-    UpdateAirFan,
-    AirFanRockSetting
+    UpdateAirFan
 } from './endpoint-air.js';
 import { PLUGIN_URL, VENDOR_ID, VENDOR_NAME } from './settings.js';
 import { mapDysonAirSensorStatus } from './dyson-device-air-quality.js';
@@ -170,15 +169,15 @@ export abstract class DysonDeviceAirBase extends DysonDevice<DysonMqttAir> {
                 vendorName:         VENDOR_NAME
             },
             fanControl: {
-                rockSupport: {
+                rockSupport:        new FanControl.Rock({
                     rockLeftRight:  this.hasLeftRight,
                     rockUpDown:     this.hasUpDown,
                     rockRound:      false
-                },
-                windSupport: {
+                }),
+                windSupport:        new FanControl.Wind({
                     sleepWind:      true, // Night mode
                     naturalWind:    this.hasBreeze
-                },
+                }),
                 directionSupport:   this.hasDirection
             },
             hepaFilter:             this.hasHepaFilter ? {
@@ -465,8 +464,8 @@ export abstract class DysonDeviceAirBase extends DysonDevice<DysonMqttAir> {
         }
 
         // Return the mapped values
-        let rockSetting: AirFanRockSetting | undefined;
-        if (this.hasLeftRight || this.hasUpDown) rockSetting = { rockLeftRight, rockUpDown };
+        let rockSetting: FanControl.Rock | undefined;
+        if (this.hasLeftRight || this.hasUpDown) rockSetting = new FanControl.Rock({ rockLeftRight, rockUpDown });
         return {
             airflowDirection,
             fanMode,
@@ -476,7 +475,7 @@ export abstract class DysonDeviceAirBase extends DysonDevice<DysonMqttAir> {
             rockSetting,
             speedCurrent,
             speedSetting,
-            windSetting:    { sleepWind, naturalWind }
+            windSetting:    new FanControl.Wind({ sleepWind, naturalWind })
         };
     }
 
