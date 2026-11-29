@@ -63,31 +63,31 @@
     },
     "dependencies": {
         "@types/pngjs": "^6.0.5",
-        "cbor2": "^2.4.1",
+        "cbor2": "^2.4.2",
         "mqtt": "^5.16.1",
         "node-persist": "^4.0.4",
         "pngjs": "^7.0.0",
         "semver": "^7.8.6",
         "ts-interface-checker": "^1.0.2",
-        "undici": "^8.12.4"
+        "undici": "^8.14.0"
     },
     "devDependencies": {
         "@actions/core": "^3.0.1",
         "@eslint/eslintrc": "^3.3.7",
         "@eslint/js": "^10.0.1",
-        "@tsconfig/node22": "^22.0.6",
+        "@tsconfig/node22": "^22.0.7",
         "@types/eslint__js": "^8.42.3",
-        "@types/node": "^22.20.5",
+        "@types/node": "^22.20.7",
         "@types/node-persist": "^3.1.8",
         "@types/semver": "^7.8.0",
         "@typescript/native": "npm:typescript@^7.0.2",
-        "eslint": "^10.14.0",
+        "eslint": "^10.16.0",
         "globals": "^17.14.0",
         "rimraf": "^6.1.4",
         "ts-interface-builder": "^0.3.3",
         "tsx": "^4.23.15",
         "typescript": "npm:@typescript/typescript6@^6.0.2",
-        "typescript-eslint": "^8.72.2"
+        "typescript-eslint": "^8.74.0"
     },
     "overrides": {
         "typescript-eslint": {
