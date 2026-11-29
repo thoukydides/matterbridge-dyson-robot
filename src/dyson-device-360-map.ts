@@ -119,10 +119,8 @@ export function dysonRenderMap360VisNav(
     map?:   Dyson360PersistentMapResponseV1
 ): Dyson360CleanSummary {
     // Check that the bitmaps are all the same resolution
-    const resolutions = new Set<number>([
-        clean.cleanedFootprint.resolution,
-        clean.dustMap.resolution
-    ]);
+    const resolutions = new Set<number>([clean.cleanedFootprint.resolution]);
+    if (clean.dustMap) resolutions.add(clean.dustMap.resolution);
     if (map) resolutions.add(map.presentationMap.resolution);
     if (resolutions.size !== 1) throw new Error(`Multiple bitmap resolutions not supported (${[...resolutions].join(' ≠ ')})`);
     const [mmPerPixel] = resolutions;
@@ -167,11 +165,21 @@ export function dysonRenderMap360VisNav(
     }
 
     // Convert the dust level data into a bitmap
-    const { width: dustWidth, height: dustHeight } = clean.dustMap;
-    const dustData = clean.dustMap.dustData[0];
-    assertIsDefined(dustData);
-    const dustDataDecoded = inflateSync(Buffer.from(dustData.data, 'base64'));
-    const dustDataBitmap = new DysonBitmapOctet(dustWidth, dustHeight, dustDataDecoded);
+    let dustDataBitmap: DysonBitmapOctet;
+    let dustScaleFactor = 0;
+    if (clean.dustMap) {
+        // Decode the dust level data and convert to a bitmap
+        const { width: dustWidth, height: dustHeight } = clean.dustMap;
+        const dustData = clean.dustMap.dustData[0];
+        assertIsDefined(dustData);
+        dustScaleFactor = dustData.scaleFactor;
+        const dustDataDecoded = inflateSync(Buffer.from(dustData.data, 'base64'));
+        dustDataBitmap = new DysonBitmapOctet(dustWidth, dustHeight, dustDataDecoded);
+    } else {
+        // No dust level data, so create an empty dust bitmap
+        const emptyBuffer = Buffer.alloc(1, 0);
+        dustDataBitmap = new DysonBitmapOctet(1, 1, emptyBuffer);
+    }
 
     // Scale all the images to target log width and orientate to match the app
     const renderer = new DysonBitmapAnsi([
@@ -206,7 +214,7 @@ export function dysonRenderMap360VisNav(
             if (presentationOctet === Dyson360VisNavPresentationOctet.Dock || char === ' ') return presentationChar;
 
             // Select colour based on dust level
-            const dustLevel = Math.max(0, ...dustLevels) / (dustData.scaleFactor || 255);
+            const dustLevel = Math.max(0, ...dustLevels) / (dustScaleFactor || 255);
             const dustAnsiId = DUST_COLOURS[Math.floor(dustLevel * DUST_COLOURS.length)] ?? DUST_COLOURS.at(-1);
             assertIsDefined(dustAnsiId);
 

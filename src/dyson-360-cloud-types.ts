@@ -294,7 +294,7 @@ export interface Dyson360CleanMapV1 {
     cleanedFootprint:                   Dyson360PersistentMapBitmap;
     cleanId:                            string;             // UUID
     cleanTimeline:                      Dyson360CleanTimelineEntry[];
-    dustMap:                            DysonCleanMapDustMapV1;
+    dustMap:                            DysonCleanMapDustMapV1 | null;
     highSensitivityAdditionalObjects:   Dyson360PersistentMapBitmap;
     lowSensitivityObjects:              Dyson360PersistentMapBitmap;
     occupancyProbability:               Dyson360PersistentMapBitmap;
