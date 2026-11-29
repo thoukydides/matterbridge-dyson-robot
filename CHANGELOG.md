@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [v1.14.4] - 2026-11-29
+### Fixed
+* Accept 360 Vis Nav cleaned area maps without dust level data.
+### Changed
+* Updated dependencies.
+
 ## [v1.14.3] - 2026-11-10
 ### Added
 * Accept additional API request and MQTT message formats for R2 Nurovi.
@@ -528,7 +534,8 @@ All notable changes to this project will be documented in this file.
 
 Copyright © 2025-2026 Alexander Thoukydides
 
-[Unreleased]:       https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.3...HEAD
+[Unreleased]:       https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.4...HEAD
+[v1.14.4]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.3...v1.14.4
 [v1.14.3]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.2...v1.14.3
 [v1.14.2]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.1...v1.14.2
 [v1.14.1]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.0...v1.14.1
