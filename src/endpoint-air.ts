@@ -69,6 +69,7 @@ import { createThermostatClusterServer, thermostatBehavior } from './endpoint-ai
 import { logError } from './log-error.js';
 import { BehaviorAir, BehaviorDeviceAir } from './endpoint-air-behaviour.js';
 import { StatusResponse } from 'matterbridge/matter/types';
+import { utf8Truncate } from './utf8-truncate.js';
 
 // Device-specific endpoint configuration
 export type EndpointOptionsAirSensors = {
@@ -326,7 +327,7 @@ export class EndpointsAir {
             const { basicInformation: deviceBasicInformation } = options;
             const matterbridgeDeviceName = `${this.options.matterbridgeDeviceName} (${endpointName})`;
             const suffix = `-${this.bridged.length}`;
-            const uniqueId = `${deviceBasicInformation.uniqueId.substring(0, 32 - suffix.length)}${suffix}`;
+            const uniqueId = `${utf8Truncate(deviceBasicInformation.uniqueId, 32 - suffix.length)}${suffix}`;
             const nodeOptions: EndpointOptionsBase = {
                 id,
                 matterbridgeDeviceName,

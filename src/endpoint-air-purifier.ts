@@ -14,6 +14,7 @@ import { Endpoint } from 'matterbridge/matter';
 import {
     MatterbridgeOnOffServer
 } from 'matterbridge';
+import { utf8Truncate } from './utf8-truncate.js';
 
 // Device-specific endpoint configuration
 export interface FanControlOptions {
@@ -142,7 +143,7 @@ function makeFeaturesAndReplacements(options: FilterMonitoringOptions): {
         replacementProductList = filterPartNumbers.map(identifier =>
             new ResourceMonitoring.ReplacementProduct({
                 productIdentifierType:  ResourceMonitoring.ProductIdentifierType.Oem,
-                productIdentifierValue: identifier.substring(0, 20)
+                productIdentifierValue: utf8Truncate(identifier, 20)
             })
         );
     }

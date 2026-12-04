@@ -18,6 +18,7 @@ import {
 } from './endpoint-360-behavior.js';
 import { RvcOperationalStateError } from './error-360.js';
 import { AtLeastOne, Endpoint } from 'matterbridge/matter';
+import { utf8Truncate } from './utf8-truncate.js';
 
 // Device-specific endpoint configuration
 export interface BatteryPowerSourceOptions {
@@ -165,7 +166,7 @@ export function createRvcCleanModeClusterServer(
         for (const { mode, option } of modeVariants) {
             const cleanMode = supportedModes.length;
             supportedModes.push(new RvcCleanMode.ModeOption({
-                label:      mode.label.substring(0, 64),
+                label:      utf8Truncate(mode.label, 64),
                 mode:       cleanMode,
                 modeTags:   mode.tags.map(tag => new RvcCleanMode.ModeTagStruct({ value: RvcCleanMode.ModeTag[tag] }))
             }));

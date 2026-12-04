@@ -7,6 +7,7 @@ import {
     ServiceArea
 } from 'matterbridge/matter/clusters';
 import { VENDOR_ERROR_360 } from './endpoint-360-behavior.js';
+import { utf8Truncate, utf8TruncateNullable } from './utf8-truncate.js';
 
 // Helper function to convert a number to an enum value
 const toEnum = <T extends number>(val: number | T): T => val as never;
@@ -33,11 +34,11 @@ export class RvcOperationalStateError extends Error {
     static toStruct(err?: unknown, defaultId = VENDOR_ERROR_360): RvcOperationalState.ErrorStateStruct {
         return new RvcOperationalState.ErrorStateStruct(err instanceof RvcOperationalStateError ? {
             errorStateId:       toEnum<RvcOperationalState.ErrorState>(err.id),
-            errorStateLabel:    err.label  ?.substring(0, 64) ?? undefined,
-            errorStateDetails:  err.details?.substring(0, 64) ?? ''
+            errorStateLabel:    utf8TruncateNullable(err.label, 64) ?? undefined,
+            errorStateDetails:  utf8Truncate(err.details ?? '', 64)
         } : err ? {
             errorStateId:       toEnum<RvcOperationalState.ErrorState>(defaultId),
-            errorStateLabel:    err instanceof Error ? err.message.substring(0, 64) : 'Unknown error',
+            errorStateLabel:    err instanceof Error ? utf8Truncate(err.message, 64) : 'Unknown error',
             errorStateDetails:  ''
         } : {
             errorStateId:       RvcOperationalState.ErrorState.NoError,
@@ -107,7 +108,7 @@ export class ChangeToModeError extends Error {
         return new ModeBase.ChangeToModeResponse({
             status:     err instanceof ChangeToModeError ? err.status
                         : ModeBase.ModeChangeStatus[err ? 'GenericFailure' : 'Success'],
-            statusText: err instanceof Error ? err.message.substring(0, 64)
+            statusText: err instanceof Error ? utf8Truncate(err.message, 64)
                         : err ? 'Unable to change mode' : ''
         });
     }
@@ -148,7 +149,7 @@ export class SelectAreaError extends Error {
         return new ServiceArea.SelectAreasResponse({
             status:     err instanceof SelectAreaError ? err.status
                         : ServiceArea.SelectAreasStatus[err ? 'InvalidInMode' : 'Success'],
-            statusText: err instanceof Error ? err.message.substring(0, 256)
+            statusText: err instanceof Error ? utf8Truncate(err.message, 256)
                         : err ?'Unable to select areas' : ''
         });
     }

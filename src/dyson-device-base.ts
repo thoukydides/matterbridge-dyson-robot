@@ -12,6 +12,7 @@ import { EndpointBase } from './endpoint-base.js';
 import { DysonCloudAPIDevice } from './dyson-cloud-api-device.js';
 import { DysonDeviceCompatibility } from './dyson-device-compatibility.js';
 import NodePersist from 'node-persist';
+import { utf8Truncate } from './utf8-truncate.js';
 
 // Dyson model details
 export interface DysonDeviceModel {
@@ -89,7 +90,7 @@ export abstract class DysonDevice<MQTT extends DysonMqttLike = DysonMqttLike> {
     get uniqueId(): string {
         const hash = createHash('sha256').update(this.serialNumber).digest('hex');
         const model = this.modelNumber.replace(/.*\//, '').toLowerCase();
-        return `dyson-${model}-${hash}`.substring(0, 32);
+        return utf8Truncate(`dyson-${model}-${hash}`, 32);
     }
 
     // Retrieve the static data for an instance

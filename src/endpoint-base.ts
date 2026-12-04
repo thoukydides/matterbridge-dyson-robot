@@ -19,6 +19,7 @@ import {
 } from 'matterbridge/matter/behaviors';
 import { Changed, ifValueChanged } from './decorator-changed.js';
 import { AN, AV, CN, RI } from './logger-options.js';
+import { utf8Truncate, utf8TruncateNullable } from './utf8-truncate.js';
 
 // Details required to configure the (Bridged Device) Basic Information cluster
 export interface BasicInformationOptions {
@@ -144,17 +145,17 @@ export class EndpointBase extends MatterbridgeEndpoint {
             //   productId, productName, vendorId, vendorName
             // Mandatory attributes incorrectly set by Matterbridge
             hardwareVersion:        parseOptionalUnsigned(info.hardwareVersion) ?? 0,
-            hardwareVersionString:  info.hardwareVersion     ?.substring(0, 64) ?? '?',
-            nodeLabel:              info.nodeLabel            .substring(0, 32),
+            hardwareVersionString:  utf8Truncate(info.hardwareVersion ?? '?',       64),
+            nodeLabel:              utf8Truncate(info.nodeLabel,                    32),
             softwareVersion:        parseOptionalUnsigned(info.softwareVersion) ?? 0,
-            softwareVersionString:  info.softwareVersion     ?.substring(0, 64) ?? '?',
+            softwareVersionString:  utf8Truncate(info.softwareVersion ?? '?',       64),
             // Optional attributes incorrectly set by Matterbridge
-            manufacturingDate:      info.manufacturingDate   ?.substring(0, 16),
-            partNumber:             info.partNumber          ?.substring(0, 32),
+            manufacturingDate:      utf8TruncateNullable(info.manufacturingDate,    16),
+            partNumber:             utf8TruncateNullable(info.partNumber,           32),
             productAppearance:      info.productAppearance,
-            productLabel:           info.productLabel        ?.substring(0, 64),
-            productUrl:             info.productUrl          ?.substring(0, 256),
-            serialNumber:           info.serialNumber        ?.substring(0, 32)
+            productLabel:           utf8TruncateNullable(info.productLabel,         64),
+            productUrl:             utf8TruncateNullable(info.productUrl,           256),
+            serialNumber:           utf8TruncateNullable(info.serialNumber,         32)
         });
     }
 
@@ -168,23 +169,23 @@ export class EndpointBase extends MatterbridgeEndpoint {
         }), {
             // Mandatory attributes
             reachable:              true,
-            uniqueId:               info.uniqueId             .substring(0, 32),
+            uniqueId:               utf8Truncate(info.uniqueId,                     32),
             // Optional attributes
             hardwareVersion:        parseOptionalUnsigned(info.hardwareVersion),
-            hardwareVersionString:  info.hardwareVersion     ?.substring(0, 64),
-            manufacturingDate:      info.manufacturingDate   ?.substring(0, 16),
-            nodeLabel:              info.nodeLabel            .substring(0, 32),
-            partNumber:             info.partNumber          ?.substring(0, 32),
+            hardwareVersionString:  utf8TruncateNullable(info.hardwareVersion,      64),
+            manufacturingDate:      utf8TruncateNullable(info.manufacturingDate,    16),
+            nodeLabel:              utf8Truncate(info.nodeLabel,                    32),
+            partNumber:             utf8TruncateNullable(info.partNumber,           32),
             productAppearance:      info.productAppearance,
             productId:              info.productId,
-            productLabel:           info.productLabel        ?.substring(0, 64),
-            productName:            info.productName          .substring(0, 32),
-            productUrl:             info.productUrl          ?.substring(0, 256),
-            serialNumber:           info.serialNumber        ?.substring(0, 32),
+            productLabel:           utf8TruncateNullable(info.productLabel,         64),
+            productName:            utf8Truncate(info.productName,                  32),
+            productUrl:             utf8TruncateNullable(info.productUrl,           256),
+            serialNumber:           utf8TruncateNullable(info.serialNumber,         32),
             softwareVersion:        parseOptionalUnsigned(info.softwareVersion),
-            softwareVersionString:  info.softwareVersion     ?.substring(0, 64),
+            softwareVersionString:  utf8TruncateNullable(info.softwareVersion,      64),
             vendorId:               info.vendorId,
-            vendorName:             info.vendorName           .substring(0, 32)
+            vendorName:             utf8Truncate(info.vendorName,                   32)
         });
         return this;
     }

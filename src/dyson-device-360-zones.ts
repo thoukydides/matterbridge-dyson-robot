@@ -24,6 +24,7 @@ import { DysonMqtt360Msg } from './dyson-mqtt-360.js';
 import { setTimeout } from 'node:timers/promises';
 import { Semtag } from 'matterbridge/matter/types';
 import { Dyson360PersistentMapMetadataZoneBase } from './dyson-360-cloud-types.js';
+import { utf8Truncate } from './utf8-truncate.js';
 
 // Mapping of Dyson area icons/names to Matter common areas
 export type Dyson360CommonAreaTag = Semtag['tag'] | null;
@@ -364,7 +365,7 @@ export function DysonDevice360ZonesMixin<
                 const mapId = this.makeMapId(map.id);
                 const supportedMap = new ServiceArea.Map({
                     mapId,
-                    name:   map.name?.substring(0, 64) ?? ''
+                    name:   utf8Truncate(map.name ?? '', 64)
                 });
                 this.supportedMaps.push(supportedMap);
                 this.mapFromMatter.set(mapId, map);
@@ -379,7 +380,7 @@ export function DysonDevice360ZonesMixin<
                         areaId,
                         areaInfo: new ServiceArea.AreaInfo({
                             locationInfo: {
-                                locationName:   zone.name.substring(0, 128),
+                                locationName:   utf8Truncate(zone.name, 128),
                                 floorNumber:    null,
                                 areaType:       this.getZoneCommonAreaTag(zone)
                             },
