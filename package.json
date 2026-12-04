@@ -64,7 +64,7 @@
     "dependencies": {
         "@types/pngjs": "^6.0.5",
         "cbor2": "^2.4.2",
-        "mqtt": "^5.16.1",
+        "mqtt": "^5.17.0",
         "node-persist": "^4.0.4",
         "pngjs": "^7.0.0",
         "semver": "^7.8.6",
@@ -82,7 +82,7 @@
         "@types/semver": "^7.8.0",
         "@typescript/native": "npm:typescript@^7.0.2",
         "eslint": "^10.16.0",
-        "globals": "^17.14.0",
+        "globals": "^17.15.0",
         "rimraf": "^6.1.4",
         "ts-interface-builder": "^0.3.3",
         "tsx": "^4.23.15",
