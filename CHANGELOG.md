@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [v1.14.6] - 2026-12-06
+### Fixed
+* Accept HushJet Compact HJ10 fan night speed set to 0. (#55)
+* Accept devices that have been controlled via Siri Shortcuts. (#55)
+### Changed
+* Updated dependencies.
+
 ## [v1.14.5] - 2026-12-04
 ### Fixed
 * Matter attribute strings are now truncated to the required number of octets instead of UTF-16 characters. (#54)
@@ -540,7 +547,8 @@ All notable changes to this project will be documented in this file.
 
 Copyright © 2025-2026 Alexander Thoukydides
 
-[Unreleased]:       https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.5...HEAD
+[Unreleased]:       https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.6...HEAD
+[v1.14.6]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.5...v1.14.6
 [v1.14.5]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.4...v1.14.5
 [v1.14.4]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.3...v1.14.4
 [v1.14.3]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.2...v1.14.3
