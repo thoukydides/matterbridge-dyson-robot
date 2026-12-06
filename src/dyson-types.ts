@@ -30,6 +30,7 @@ export enum DysonModeReason {
     RemoteApp               = 'RAPP',
     Preconditioning         = 'PRC',
     PhysicalUserInteraction = 'PUI',
+    SiriShortcuts           = 'SIRI',
     None                    = 'NONE'
 }
 

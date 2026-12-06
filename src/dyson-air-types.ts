@@ -85,6 +85,7 @@ export enum DysonAirAutoMode {
 }
 export enum DysonAirFanSpeed {
     Auto                        = 'AUTO',
+    Off                         = '0000', // 'nmdv' night mode only
     Speed1                      = '0001',
     Speed2                      = '0002',
     Speed3                      = '0003',
