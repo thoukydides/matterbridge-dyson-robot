@@ -133,19 +133,19 @@ export interface DysonAirMsgScheduleUpdated extends DysonMsg {
 // (Published CBOR encoded encapsulated in DysonMsgCBOR)
 export interface DysonAirMsgEnvData extends DysonMsg {
     msg:                    'ENV-DATA',
-    aqlm:                   DysonAirEnvData; // AQL:                     ?
-    co2m:                   DysonAirEnvData; // CO2:                     ?
-    fnau:                   DysonAirEnvData; // Fan?
-    fnmd:                   DysonAirEnvData; // Fan?
-    fnon:                   DysonAirEnvData; // Fan?
-    fnsp:                   DysonAirEnvData; // Fan speed:      0 ~  100 %
-    hchm:                   DysonAirEnvData; // Formaldehyde:            deci-µg/m³
-    humm:                   DysonAirEnvData; // Humidity:       0 ~ 1000 deci-%
-    no2m:                   DysonAirEnvData; // NOx:                     ppb
-    p10m:                   DysonAirEnvData; // PM10:                    µg/m³
-    p25m:                   DysonAirEnvData; // PM2.5:                   µg/m³
-    tmpm:                   DysonAirEnvData; // Temperature: 2430 ~ 3530 deci-K
-    volm:                   DysonAirEnvData; // VOC:                     ?
+    aqlm?:                  DysonAirEnvData; // AQL:                     ?
+    co2m?:                  DysonAirEnvData; // CO2:                     ?
+    fnau?:                  DysonAirEnvData; // Fan?
+    fnmd?:                  DysonAirEnvData; // Fan?
+    fnon?:                  DysonAirEnvData; // Fan?
+    fnsp?:                  DysonAirEnvData; // Fan speed:      0 ~  100 %
+    hchm?:                  DysonAirEnvData; // Formaldehyde:            deci-µg/m³
+    humm?:                  DysonAirEnvData; // Humidity:       0 ~ 1000 deci-%
+    no2m?:                  DysonAirEnvData; // NOx:                     ppb
+    p10m?:                  DysonAirEnvData; // PM10:                    µg/m³
+    p25m?:                  DysonAirEnvData; // PM2.5:                   µg/m³
+    tmpm?:                  DysonAirEnvData; // Temperature: 2430 ~ 3530 deci-K
+    volm?:                  DysonAirEnvData; // VOC:                     ?
 }
 
 // MQTT topic: <type>/<sn>/command
