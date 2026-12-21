@@ -115,7 +115,11 @@ export enum DysonManifestCapability {
     Restrictions                = 'Restrictions',
     Scheduling                  = 'Scheduling',
     SelfCleanOptionsV           = 'SelfCleanOptionsV2',
-    SelfCleanV2                 = 'SelfCleanV2'
+    SelfCleanV2                 = 'SelfCleanV2',
+    AllAreasClean               = 'AllAreasClean',
+    AllAreasCleanSettings       = 'AllAreasCleanSettings',
+    ContinueInVacuumMode        = 'ContinueInVacuumMode',
+    DeleteRoom                  = 'DeleteRoom',
 };
 export interface DysonManifestFirmware {
     autoUpdateEnabled:          boolean;
