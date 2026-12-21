@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [v1.14.7] - 2026-12-21
+### Added
+* Accept additional manifest capabilities for R2 Nurovi Wash+Dry. (#56)
+### Fixed
+* Treat all `ENV-DATA` sensors as optional, for HushJet Compact HJ10. (#55)
+### Changed
+* Updated dependencies.
+
 ## [v1.14.6] - 2026-12-06
 ### Fixed
 * Accept HushJet Compact HJ10 fan night speed set to 0. (#55)
@@ -547,7 +555,8 @@ All notable changes to this project will be documented in this file.
 
 Copyright © 2025-2026 Alexander Thoukydides
 
-[Unreleased]:       https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.6...HEAD
+[Unreleased]:       https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.7...HEAD
+[v1.14.7]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.6...v1.14.7
 [v1.14.6]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.5...v1.14.6
 [v1.14.5]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.4...v1.14.5
 [v1.14.4]:          https://github.com/thoukydides/matterbridge-dyson-robot/compare/v1.14.3...v1.14.4
